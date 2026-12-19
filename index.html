@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Dhunkhor Music</title>
+<meta name="claude:search" content="Dhunkhor is a mood-based music website with a sunset road scene background and a glass music player. Pick a mood such as Kaam, Love, Punjabi, Sad, Party, Relax or Safar, choose a song from the list and play it through the official YouTube embedded player. Similar to a lo-fi music site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--tx:#fff;--mu:#ffffffb0;--gl:#ffffff1f;--bd:#ffffff40;--ac:#ffb26b;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(#1c2e56,#4e6a9e 30%,#d98c5f 62%,#3a2116);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+svg.sc{position:fixed;left:0;right:0;bottom:0;width:100%;height:55%;z-index:0}
+.top,.mid,.pl{position:relative;z-index:2}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
+#clk{font-size:20px;font-weight:600}
+.pill{background:var(--gl);border:1px solid var(--bd);border-radius:99px;padding:9px 16px;font-size:14px;backdrop-filter:blur(10px)}
+.mid{text-align:center;padding-top:2vh}
+h1{margin:0;font-size:46px;text-shadow:0 3px 14px #0006}
+.tag{letter-spacing:.35em;font-size:12px;color:var(--mu);margin:4px 0 14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 16px;justify-content:flex-start}
+.chip{white-space:nowrap;background:var(--gl);border:1px solid var(--bd);border-radius:99px;padding:8px 14px;font-size:14px;backdrop-filter:blur(10px)}
+.chip.on{background:var(--ac);color:#2a1810;font-weight:700}
+.pl{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto;background:var(--gl);border:1px solid var(--bd);border-radius:28px;padding:12px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#vw{position:relative;width:100%;aspect-ratio:16/9;max-height:34vh;border-radius:16px;overflow:hidden;background:#0008;display:grid;place-items:center;text-align:center;font-size:14px;color:var(--mu)}
+#vw iframe{position:absolute;inset:0;width:100%;height:100%}
+.ri{display:flex;align-items:center;gap:8px;margin-top:10px}
+.in{flex:1;min-width:0}.in b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.in span{font-size:12px;color:var(--mu)}
+.cb{width:42px;height:42px;border-radius:50%;background:var(--gl);border:1px solid var(--bd);font-size:17px}
+.cb.p{width:50px;height:50px}
+.pr{height:6px;background:#ffffff30;border-radius:9px;margin-top:10px;cursor:pointer;overflow:hidden}
+.pr i{display:block;height:100%;width:0;background:var(--ac)}
+.tm{display:flex;justify-content:space-between;font-size:11px;color:var(--mu);margin-top:4px}
+.ls{margin-top:8px;width:100%;padding:8px;border-radius:12px;background:var(--gl);font-size:14px}
+.sheet{position:fixed;inset:0;z-index:20;background:#0009;display:none;align-items:flex-end}
+.sheet>div{width:100%;max-width:520px;margin:0 auto;max-height:80%;overflow-y:auto;background:#231710ee;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));backdrop-filter:blur(18px)}
+.sheet h3{margin:0 0 12px}
+.sg{display:flex;align-items:center;gap:10px;padding:11px;border-radius:12px;background:var(--gl);margin-bottom:8px;cursor:pointer}
+.sg.on{outline:2px solid var(--ac)}
+.sg .in{flex:1}
+.sg .x{font-size:18px;color:var(--mu)}
+.empty{color:var(--mu);text-align:center;padding:22px 8px;font-size:14px}
+label{display:block;font-size:12px;color:var(--mu);margin:10px 0 4px}
+input,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--bd);background:#ffffff14;color:#fff;font-size:15px}
+select option{color:#000}
+.go{width:100%;margin-top:14px;padding:12px;border-radius:12px;background:var(--ac);color:#2a1810;font-weight:700}
+.nt{font-size:12px;color:var(--mu);margin-top:10px}
+</style>
+</head>
+<body>
+<svg class="sc" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+<polygon points="0,140 90,60 170,120 260,40 400,150 400,300 0,300" fill="#b25a3f" opacity=".85"/>
+<polygon points="0,190 120,120 220,175 320,110 400,180 400,300 0,300" fill="#8a3f2c"/>
+<rect y="235" width="400" height="65" fill="#3a2116"/>
+<circle cx="330" cy="50" r="26" fill="#ffd9a0" opacity=".75"/>
+</svg>
+<header class="top"><span id="clk"></span><button class="pill" id="addb">➕ Gaana jodo</button></header>
+<main class="mid"><h1>धुनखोर</h1><div class="tag">DHUNKHOR MUSIC</div><div class="chips" id="chips"></div></main>
+<section class="pl">
+<div id="vw"><div id="yt"></div><span id="ph">Mood chuno, phir ☰ List se gaana chuno 🎧</span></div>
+<div class="ri"><div class="in"><b id="nt">Koi gaana nahi chuna</b><span id="ns">Dhunkhor</span></div>
+<button class="cb" id="pv">⏮</button><button class="cb p" id="pp">▶</button><button class="cb" id="nx">⏭</button></div>
+<div class="pr" id="pr"><i id="pg"></i></div><div class="tm"><span id="t1">0:00</span><span id="t2">0:00</span></div>
+<button class="ls" id="lb">☰ Gaane ki list</button>
+</section>
+<div class="sheet" id="lsh"><div><h3 id="lh"></h3><div id="ll"></div><button class="go" id="lx" style="background:var(--gl);color:#fff">Band karo</button></div></div>
+<div class="sheet" id="ash"><div><h3>YouTube gaana jodo</h3>
+<label>YouTube link (gaana ya poori playlist)</label><input id="au" placeholder="https://youtu.be/...">
+<label>Gaane ka naam</label><input id="an" maxlength="80">
+<label>Artist / Channel</label><input id="aa" maxlength="60">
+<label>Mood</label><select id="am"></select>
+<button class="go" id="as">Jodo</button><button class="go" id="ac" style="background:var(--gl);color:#fff">Cancel</button>
+<p class="nt" id="am2">Ye gaana sirf aapke is phone/browser mein save hoga.</p></div></div>
+<script>
+// Permanent songs yahan daalo (sabko dikhenge): {id:'YOUTUBE_VIDEO_ID',title:'..',artist:'..',mood:'Love'}
+const SONGS=[{id:'PLQkDnQy_YXY4',pl:true,title:'Love Songs',artist:'Dhunkhor',mood:'Love'},{id:'PLZs0lDi-OzmM',pl:true,title:'Sad Songs',artist:'Dhunkhor',mood:'Sad'}];
+// Playlist: {id:'PLAYLIST_ID',pl:true,title:'..',artist:'..',mood:'Love'}
+const MOODS={Kaam:'💼',Love:'❤️',Punjabi:'🕺',Sad:'😢',Party:'🔥',Relax:'🧘',Safar:'🚚'};
+let extra=[];try{extra=JSON.parse(localStorage.getItem('dk_s')||'[]')}catch(e){}
+let mood='Kaam',cur=null,queue=[],yt=null,ytOk=false,playing=false;
+const $=s=>document.getElementById(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const all=()=>SONGS.concat(extra),list=()=>all().filter(s=>s.mood===mood);
+function clock(){const d=new Date();$('clk').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false})}clock();setInterval(clock,30000);
+function chips(){$('chips').innerHTML=Object.keys(MOODS).map(k=>`<button class="chip ${k===mood?'on':''}" data-m="${k}">${MOODS[k]} ${k}</button>`).join('');
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{mood=b.dataset.m;chips();openList()})}
+function openList(){const l=list();$('lh').textContent=MOODS[mood]+' '+mood+' ('+l.length+' gaane)';
+$('ll').innerHTML=l.length?l.map((s,i)=>`<div class="sg ${cur&&cur.id===s.id?'on':''}" data-i="${i}"><div class="in"><b>${s.pl?'📃 ':''}${esc(s.title)}</b><span>${esc(s.artist||'')}</span></div>${extra.includes(s)?`<button class="x" data-d="${i}">✕</button>`:''}</div>`).join(''):'<div class="empty">Is mood mein abhi gaane nahi hain. ➕ Gaana jodo dabake YouTube link daalo.</div>';
+$('ll').querySelectorAll('.sg').forEach(e=>e.onclick=()=>{$('lsh').style.display='none';playSong(l[+e.dataset.i],l)});
+$('ll').querySelectorAll('.x').forEach(b=>b.onclick=e=>{e.stopPropagation();extra.splice(extra.indexOf(l[+b.dataset.d]),1);sv();openList()});
+$('lsh').style.display='flex'}
+function sv(){try{localStorage.setItem('dk_s',JSON.stringify(extra))}catch(e){}}
+function loadYT(){const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{$('ph').textContent='YouTube player yahan load nahi ho raha. Apni site par host karne par chalega.'};document.head.appendChild(s)}
+window.onYouTubeIframeAPIReady=()=>{ytOk=true;if(cur)playSong(cur,queue)};
+function playSong(s,q){cur=s;queue=q;$('nt').textContent=s.title;$('ns').textContent=(s.artist||'')+' • '+s.mood;
+if(!ytOk){$('ph').style.display='block';$('ph').textContent='Player load ho raha hai...';return}
+$('ph').style.display='none';
+const pv=s.pl?{autoplay:1,playsinline:1,rel:0,listType:'playlist',list:s.id}:{autoplay:1,playsinline:1,rel:0};
+if(!yt)yt=new YT.Player('yt',{videoId:s.pl?undefined:s.id,playerVars:pv,events:{onStateChange:e=>{playing=e.data===1;if(e.data===0&&!cur.pl)step(1);if(e.data===1&&cur.pl){const v=yt.getVideoData();if(v&&v.title)$('nt').textContent=v.title}ui()}}});
+else if(s.pl)yt.loadPlaylist({listType:'playlist',list:s.id});else yt.loadVideoById(s.id)}
+function step(d){if(!cur||!queue.length)return;if(cur.pl&&yt){d>0?yt.nextVideo():yt.previousVideo();return}let i=queue.findIndex(s=>s.id===cur.id);playSong(queue[(i+d+queue.length)%queue.length],queue)}
+function ui(){$('pp').textContent=playing?'⏸':'▶'}
+const fm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+setInterval(()=>{if(yt&&yt.getDuration&&yt.getDuration()>0){const c=yt.getCurrentTime(),d=yt.getDuration();$('pg').style.width=(c/d*100)+'%';$('t1').textContent=fm(c);$('t2').textContent=fm(d)}},500);
+$('pr').onclick=e=>{if(!yt||!yt.getDuration)return;const r=$('pr').getBoundingClientRect();yt.seekTo((e.clientX-r.left)/r.width*yt.getDuration(),true)};
+$('pp').onclick=()=>{if(!yt){if(!cur)openList();return}playing?yt.pauseVideo():yt.playVideo()};
+$('nx').onclick=()=>step(1);$('pv').onclick=()=>step(-1);
+$('lb').onclick=openList;$('lx').onclick=()=>$('lsh').style.display='none';
+$('am').innerHTML=Object.keys(MOODS).map(k=>`<option>${k}</option>`).join('');
+$('addb').onclick=()=>{$('am').value=mood;$('ash').style.display='flex'};
+$('ac').onclick=()=>$('ash').style.display='none';
+$('as').onclick=()=>{const u=$('au').value,pl=u.match(/[?&]list=([\w-]+)/),m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);
+if(!pl&&!m){$('am2').textContent='Sahi YouTube link daalo.';return}
+extra.push({id:pl?pl[1]:m[1],pl:!!pl,title:$('an').value.trim()||(pl?'Playlist':'Mera gaana'),artist:$('aa').value.trim(),mood:$('am').value});sv();
+$('au').value=$('an').value=$('aa').value='';$('am2').textContent='Ye gaana sirf aapke is phone/browser mein save hoga.';$('ash').style.display='none';mood=extra[extra.length-1].mood;chips();openList()};
+chips();loadYT();
+</script>
+</body>
+</html>
